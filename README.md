@@ -103,5 +103,15 @@ describes the content of the files.
    [example/muPt/muPt.png](https://github.com/theofil/dileptons13TeV/blob/main/example/muPt/muPt.png)):
 
    ![leading muon pT in μμ events, data vs MC](example/muPt/muPt.png)
-
-The header of `makePlot.C` also shows how to compile it (`root makePlot.C++`, or g++).
+3. Verify that the compiled versions also work, still in `example/muPt`:
+   - compiled by ROOT (ACLiC): ROOT compiles `makePlot.C` with the C++ compiler, then runs it:
+     ```
+     root makePlot.C++
+     ```
+   - compiled with g++ as a standalone program, then run:
+     ```
+     g++ makePlot.C -o makePlot.exe `root-config --glibs --cflags`
+     ./makePlot.exe
+     ```
+   Check that both compilations succeed without errors, and that both runs print the same yields as in step 2 and
+   write the same plot.
