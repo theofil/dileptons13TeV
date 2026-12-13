@@ -22,7 +22,7 @@
 //      export DILEPTONS_DATA=/path/to/skim
 // If it is not set, a folder skim/ is used, found in the current folder or up to 4 folders above it, so the script
 // runs unchanged from any subfolder of the repository. Two versions of the files exist:
-//   merged/  all events (309.5M, 57 GB)
+//   merged/  all events (309.6M: 169.2M data + 140.3M MC, 57 GB)
 //   skim/    every 128th event of each merged file (0.44 GB): a quick, uniform subset; yields are 1/128 of the full
 // Each file has a TTree "events" with one entry per event: leptons (lep*[nleps]) and jets (jet*[njets]) sorted by
 // decreasing pT, units GeV. MC events carry the weight kWeight (= 1 for data): generator weight, cross section x

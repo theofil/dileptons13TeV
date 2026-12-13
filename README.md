@@ -62,7 +62,10 @@ The six samples:
 | `vv.root` | dibosons (WW, WZ, ZZ) |
 | `wjets.root` | W + jets |
 
-The files hold every 128th event of the full sample (2,418,501 events in all). Data and MC are thinned alike, so
+The files hold every 128th event of the full sample: 2,418,501 events in the six files together (1,322,213 data and
+1,096,288 MC events), out of 309,567,826 (309.6 million) in the full sample, also data and MC together
+(169,243,249 data and 140,324,577 MC events). The full sample (57 GB) is not publicly available; it could be
+considered at a second stage, once experience has been gained with these files. Data and MC are thinned alike, so
 the MC weights are unchanged:
 - data and MC are directly comparable;
 - the files correspond to 36.65 / 128 = 0.286 fb⁻¹;
