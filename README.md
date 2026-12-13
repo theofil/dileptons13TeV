@@ -7,7 +7,10 @@ Either
   git clone https://github.com/<your-account>/dileptons13TeV.git
   ```
 - or download it as a zip file, https://github.com/theofil/dileptons13TeV/archive/refs/heads/main.zip, and unpack
-  it (this gives the folder `dileptons13TeV-main/`).
+  it (this gives the folder `dileptons13TeV-main/`). On Linux this can be done with `unzip`:
+  ```
+  unzip dileptons13TeV-main.zip
+  ```
 
 The repository folder holds:
 ```
@@ -20,7 +23,7 @@ skim/                     the ROOT files go here (step 2); they are not tracked 
 ATLAS Open Data, 2015 + 2016, √s = 13 TeV, 36.65 fb⁻¹: data and MC events with at least two leptons, in a flat ROOT
 tree `events`. Run in the repository folder (public, no login needed):
 ```
-curl -O https://theofil.web.cern.ch/files/dileptons/skim.tar.gz     # 435 MB; or: wget <same URL>
+curl -O https://theofil.web.cern.ch/files/dileptons/skim.tar.gz
 tar xzf skim.tar.gz
 ```
 This fills the folder `skim/`, one file per sample (it also holds `index.php`, the web listing, which is not needed):
