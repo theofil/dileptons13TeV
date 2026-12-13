@@ -32,7 +32,7 @@
 // of each MC file has, per dsid, the cross section and the number of generated events and sum of weights before
 // any selection (for selection efficiencies).
 //
-// This program produces a histogram of the leading-lepton pT in mumu events (LeadLepPt.png, LeadLepPt.pdf)
+// This program produces a histogram of the leading-lepton pT in mumu events (muPt.png, muPt.pdf)
 // as well as the output below (merged/, fraction = 1: ~5 min with ACLiC)
 //
 // Data :  22738384.0 ± 4768.5
@@ -71,10 +71,11 @@ using namespace std;
 int nBins       = 50;
 float xMin      = 0;
 float xMax      = 250;
-string plotName = "LeadLepPt"; // don't put special symbols and spaces here
+string plotName = "muPt"; // don't put special symbols and spaces here
 string ylabel   = "events / 5 GeV";
-string xlabel   = "leading lepton p_{T} [GeV]";
+string xlabel   = "leading muon p_{T} [GeV]";
 bool setLogy    = true; // log scale for y-axis
+bool readAllBranches = true; // false: read only the branches in usedBranches (faster, see below)
 
 // configuration
 const int nFiles = 6;
@@ -93,7 +94,6 @@ TTree *events[nFiles];
 // speed: reading every branch takes ~3-4 us/event (~20 min for all files), reading only the branches used
 // in the event loop ~1 us/event (~5 min). A branch that is not read keeps the value 0, so if you use another
 // variable in the event loop, add its branch to usedBranches (or set readAllBranches = true)
-bool readAllBranches       = false;
 vector<string> usedBranches = {"nleps", "lepPt", "lepID", "lepMediumID", "lepTightIso", "lepTriggerMatch", "HLT_mu1", "kWeight"};
 
 // variables stored in the root tree, you can access them during the event loop

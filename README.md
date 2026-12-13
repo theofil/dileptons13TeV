@@ -67,7 +67,7 @@ describes the content of the files.
    cd example/muPt
    root makePlot.C
    ```
-   It takes about 15 s and writes `LeadLepPt.png` and `LeadLepPt.pdf`. The yields it prints should be
+   It takes about 15 s and writes `muPt.png` and `muPt.pdf`. The yields it prints should be
    Data 177550, MC 191621, Data/MC = 0.927. The warning "Histograms with a negative minimum" comes from negative MC
    weights in W + jets and is harmless.
 
