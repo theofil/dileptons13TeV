@@ -15,18 +15,38 @@ Either
 The repository folder holds:
 ```
 README.md
+init.source               sets DILEPTONS_DATA to skim/ (step 3)
 example/muPt/makePlot.C   the example analysis
 skim/                     the ROOT files go here (step 2); they are not tracked by git
 ```
 
 ## 2. Download the data
 ATLAS Open Data, 2015 + 2016, √s = 13 TeV, 36.65 fb⁻¹: data and MC events with at least two leptons, in a flat ROOT
-tree `events`. Run in the repository folder (public, no login needed):
+tree `events`. The files are public (no login needed). To download and unpack them, run these two commands
 ```
 curl -O https://theofil.web.cern.ch/files/dileptons/skim.tar.gz
 tar xzf skim.tar.gz
 ```
-This fills the folder `skim/`, one file per sample (it also holds `index.php`, the web listing, which is not needed):
+in the main repository folder, i.e. the folder you got in step 1, which holds these files and subfolders:
+```
+dileptons13TeV/        (dileptons13TeV-main/ if you downloaded the zip file)
+├── README.md
+├── init.source
+├── example/
+│   └── muPt/
+│       ├── makePlot.C
+│       ├── muPt.pdf
+│       └── muPt.png
+└── skim/
+    └── README.md
+```
+`tar xzf skim.tar.gz` unpacks the folder `skim/` of the archive onto the folder `skim/` above, so the ROOT files
+should end up inside `skim/`. Check this after unpacking:
+```
+ls skim/*
+```
+This should list the six ROOT files of the table below, one file per sample, together with `skim/README.md` (from
+the repository) and `skim/index.php` (the web listing, from the archive, not needed):
 
 | file | sample |
 |---|---|
