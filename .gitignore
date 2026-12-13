@@ -1,3 +1,5 @@
-# Symlinks to data areas (no trailing slash: git treats symlinks as files)
+# Symlink to the output area (no trailing slash: git treats symlinks as files)
 /output
-/skim
+# skim/: only its README.md is tracked, not the ROOT files (or the symlinks to them)
+/skim/*
+!/skim/README.md
