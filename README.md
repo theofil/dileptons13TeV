@@ -31,11 +31,15 @@ describes the content of the files.
 `example/makePlot.C` plots the leading-lepton pT in μμ events, data vs the stacked MC. It needs ROOT 6 (tested with
 6.34; on lxplus: `source /cvmfs/sft.cern.ch/lcg/views/LCG_107/x86_64-el9-gcc13-opt/setup.sh`).
 
-1. In `example/makePlot.C`, point the input folder to the unpacked files: replace the line `string path = …` (line 80)
-   with
+1. Set the environment variable `DILEPTONS_DATA` to the location of the ROOT files on your local disk, i.e. the
+   folder `skim/` unpacked in step 1. Run this in the folder where you unpacked it:
    ```
-   string path = "../skim/";   // must end with /
+   export DILEPTONS_DATA=$PWD/skim     # the absolute path of skim/, e.g. /home/<user>/dileptons13TeV/skim
    ```
+   It holds only in the current shell: to set it in every new shell, add this line, with the absolute path written
+   out, to your shell startup file (e.g. `~/.bashrc`). `makePlot.C` reads its input from this folder, so it runs
+   unchanged from `example/` or any other folder you create. If `DILEPTONS_DATA` is not set, the script looks for
+   `skim/` in the folder it runs from and up to 4 folders above.
 2. Run it:
    ```
    cd example

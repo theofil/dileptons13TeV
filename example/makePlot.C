@@ -14,12 +14,15 @@
 //      g++  makePlot.C -o makePlot.exe `root-config --glibs --cflags`
 //      ./makePlot.exe
 //
-// ROOT on lxplus:  source /cvmfs/sft.cern.ch/lcg/views/LCG_107/x86_64-el9-gcc13-opt/setup.sh
+// It needs ROOT 6 (setup: README.md).
 //
-// The input files are read from the folder `path` below, one file per sample (how they are made: README.md):
+// The input files, one per sample (how they are made: README.md), are read from the folder given by the
+// environment variable DILEPTONS_DATA, e.g.
+//      export DILEPTONS_DATA=/path/to/skim
+// If it is not set, a folder skim/ is used, found in the current folder or up to 4 folders above it, so the script
+// runs unchanged from any subfolder of the repository. Two versions of the files exist:
 //   merged/  all events (309.5M, 57 GB)
-//   skim     every 128th event of each merged file (0.44 GB), in ~/www/files/dileptons/skim/: a quick, uniform
-//            subset; yields are 1/128 of the full
+//   skim/    every 128th event of each merged file (0.44 GB): a quick, uniform subset; yields are 1/128 of the full
 // Each file has a TTree "events" with one entry per event: leptons (lep*[nleps]) and jets (jet*[njets]) sorted by
 // decreasing pT, units GeV. MC events carry the weight kWeight (= 1 for data): generator weight, cross section x
 // luminosity normalisation, pile-up, and the scale factors for electrons Tight + TightIso, muons Medium + TightIso,
@@ -30,7 +33,7 @@
 // any selection (for selection efficiencies).
 //
 // This program produces a histogram of the leading-lepton pT in mumu events (LeadLepPt.png, LeadLepPt.pdf)
-// as well as the output below (merged/, fraction = 1: ~5 min with ACLiC on lxplus)
+// as well as the output below (merged/, fraction = 1: ~5 min with ACLiC)
 //
 // Data :  22738384.0 ± 4768.5
 // MC   :  24322261.5 ± 10807.6
@@ -77,8 +80,7 @@ bool setLogy    = true; // log scale for y-axis
 const int nFiles = 6;
 double fraction = 1; // fraction of events to process in each file (the first ones); double, because a float
                      // cannot hold event counts above 2^24 = 16.8M exactly (fraction*entries would be off by a few)
-string path      = "/eos/home-t/theofil/work/atlas/dilepton/merged/"; // all events; must end with /
-//string path    = "/eos/home-t/theofil/www/files/dileptons/skim/";   // every 128th event: quick, uniform subset
+string path      = ""; // input folder; empty: found automatically (DILEPTONS_DATA or skim/, see findInputPath())
 string files[]   = {"data.root", "dy.root", "ttbar.root", "single_top.root", "vv.root", "wjets.root"};
 string labels[]  = {"Data", "DY", "TTbar", "Single top", "VV", "WJets"};
 int fillColors[] = {kBlack, kAzure-9, kRed-7, kOrange-3, kViolet-9, kGray};
@@ -170,9 +172,10 @@ TLegend *leg;
 TH1D   *h_mc; //last one is for the sum of all MCs
 
 
-// setTDRStyle and init declared here, implemented in the end of this file
+// setTDRStyle, init and findInputPath declared here, implemented in the end of this file
 void setTDRStyle();
 void init(TTree *events);
+string findInputPath(string &source);
 
 
 // store weighted event counts and their error
@@ -182,6 +185,18 @@ Double_t countsError[nFiles+1];
 // this function is executed when running from prompt: root makePlot.C
 void makePlot()
 {
+    // find the folder with the input files (see the header of this file)
+    string pathSource = "set in makePlot.C";
+    if (path.empty()) path = findInputPath(pathSource);
+    if (path.empty())
+    {
+        cout << "ERROR: input files not found. Set the environment variable DILEPTONS_DATA to their folder, e.g." << endl
+             << "    export DILEPTONS_DATA=/path/to/skim" << endl;
+        return;
+    }
+    if (path.back() != '/') path += '/';
+    cout << "input folder: " << path << " (" << pathSource << ")" << endl;
+
     // set style for the plots
     setTDRStyle();
     gStyle->SetOptTitle(0);
@@ -583,6 +598,30 @@ void init(TTree *events)
        events->SetBranchStatus("*", 0);
        for (const string &name : usedBranches) events->SetBranchStatus(name.c_str(), 1);
    }
+}
+
+// input folder: the environment variable DILEPTONS_DATA if set, else the first skim/ holding the first input file
+// (data.root) in the current folder or up to 4 folders above it; "" if none. source says where it came from
+string findInputPath(string &source)
+{
+    const char *env = std::getenv("DILEPTONS_DATA");
+    if (env && *env)
+    {
+        source = "from DILEPTONS_DATA";
+        return env;
+    }
+    string dir = "skim/";
+    for (int level = 0; level <= 4; ++level)
+    {
+        // AccessPathName returns false if the file exists
+        if (!gSystem->AccessPathName((dir + files[0]).c_str()))
+        {
+            source = "found from the current folder";
+            return dir;
+        }
+        dir = "../" + dir;
+    }
+    return "";
 }
 
 // main() is used only when compiling with g++ (root makePlot.C and root makePlot.C++ call makePlot() directly)
