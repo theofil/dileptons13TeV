@@ -1,0 +1,7 @@
+# Set DILEPTONS_DATA to the folder with the input ROOT files. Source this file in the repository folder.
+
+# bash (and zsh): source init.source
+export DILEPTONS_DATA=$PWD/skim     # the absolute path of skim/, e.g. /home/<user>/dileptons13TeV/skim
+
+# csh (and tcsh): replace the export line above with the line below (without the leading #)
+# setenv DILEPTONS_DATA $PWD/skim
