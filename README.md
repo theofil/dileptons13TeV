@@ -12,8 +12,8 @@ Either
 The repository folder holds:
 ```
 README.md
-example/makePlot.C   the example analysis
-skim/                the ROOT files go here (step 2); they are not tracked by git
+example/muPt/makePlot.C   the example analysis
+skim/                     the ROOT files go here (step 2); they are not tracked by git
 ```
 
 ## 2. Download the data
@@ -40,12 +40,12 @@ the MC weights are unchanged:
 - the files correspond to 36.65 / 128 = 0.286 fb⁻¹;
 - full-luminosity yields are 128 × the yields of these files.
 
-Each MC event carries its weight in the branch `kWeight` (= 1 for data). The header of `example/makePlot.C`
+Each MC event carries its weight in the branch `kWeight` (= 1 for data). The header of `example/muPt/makePlot.C`
 describes the content of the files.
 
 ## 3. Run the example
-`example/makePlot.C` plots the leading-lepton pT in μμ events, data vs the stacked MC. It needs ROOT 6 (tested with
-6.34; on lxplus: `source /cvmfs/sft.cern.ch/lcg/views/LCG_107/x86_64-el9-gcc13-opt/setup.sh`).
+`example/muPt/makePlot.C` plots the leading-lepton pT in μμ events, data vs the stacked MC. It needs ROOT 6
+(tested with 6.34; on lxplus: `source /cvmfs/sft.cern.ch/lcg/views/LCG_107/x86_64-el9-gcc13-opt/setup.sh`).
 
 1. Set the environment variable `DILEPTONS_DATA` to the location of the ROOT files on your local disk, i.e. the
    folder `skim/` filled in step 2. The file `init.source` does this; in the repository folder, with the bash shell,
@@ -64,7 +64,7 @@ describes the content of the files.
    In that case replace the contents of `init.source` with this csh command (it is in the file, as a comment).
 2. Run it:
    ```
-   cd example
+   cd example/muPt
    root makePlot.C
    ```
    It takes about 15 s and writes `LeadLepPt.png` and `LeadLepPt.pdf`. The yields it prints should be
