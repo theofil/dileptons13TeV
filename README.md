@@ -48,14 +48,20 @@ describes the content of the files.
 6.34; on lxplus: `source /cvmfs/sft.cern.ch/lcg/views/LCG_107/x86_64-el9-gcc13-opt/setup.sh`).
 
 1. Set the environment variable `DILEPTONS_DATA` to the location of the ROOT files on your local disk, i.e. the
-   folder `skim/` filled in step 2. Run this in the repository folder:
+   folder `skim/` filled in step 2. The file `init.source` does this; in the repository folder, with the bash shell,
+   run
+   ```
+   source init.source
+   ```
+   It contains
    ```
    export DILEPTONS_DATA=$PWD/skim     # the absolute path of skim/, e.g. /home/<user>/dileptons13TeV/skim
    ```
-   It holds only in the current shell: to set it in every new shell, add this line, with the absolute path written
-   out, to your shell startup file (e.g. `~/.bashrc`). `makePlot.C` reads its input from this folder, so it runs
-   unchanged from `example/` or any other folder you create. If `DILEPTONS_DATA` is not set, the script looks for
-   `skim/` in the folder it runs from and up to 4 folders above.
+   With the csh shell, the command is instead
+   ```
+   setenv DILEPTONS_DATA $PWD/skim
+   ```
+   In that case replace the contents of `init.source` with this csh command (it is in the file, as a comment).
 2. Run it:
    ```
    cd example
