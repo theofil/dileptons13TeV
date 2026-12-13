@@ -46,7 +46,12 @@ should end up inside `skim/`. Check this after unpacking:
 ls skim/*
 ```
 This should list the six ROOT files of the table below, one file per sample, together with `skim/README.md` (from
-the repository) and `skim/index.php` (the web listing, from the archive, not needed):
+the repository) and `skim/index.php` (the web listing, from the archive, not needed). Once this is verified, the
+archive is no longer needed and should be deleted to save space (435 MB):
+```
+rm skim.tar.gz
+```
+The six samples:
 
 | file | sample |
 |---|---|
@@ -93,5 +98,10 @@ describes the content of the files.
    It takes about 15 s and writes `muPt.png` and `muPt.pdf`. The yields it prints should be
    Data 177550, MC 191621, Data/MC = 0.927. The warning "Histograms with a negative minimum" comes from negative MC
    weights in W + jets and is harmless.
+
+   If all is successful, a window with this plot pops up (the same as
+   [example/muPt/muPt.png](https://github.com/theofil/dileptons13TeV/blob/main/example/muPt/muPt.png)):
+
+   ![leading muon pT in μμ events, data vs MC](example/muPt/muPt.png)
 
 The header of `makePlot.C` also shows how to compile it (`root makePlot.C++`, or g++).
