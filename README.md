@@ -108,10 +108,12 @@ describes the content of the files.
      ```
      root makePlot.C++
      ```
-   - compiled with g++ as a standalone program, then run:
+   - compiled as a standalone program with the C++ compiler ROOT was built with (`root-config --cxx`; `g++` on
+     Linux), then run:
      ```
-     g++ makePlot.C -o makePlot.exe `root-config --glibs --cflags`
+     `root-config --cxx` makePlot.C -o makePlot.exe `root-config --glibs --cflags`
      ./makePlot.exe
      ```
    Check that both compilations succeed without errors, and that both runs print the same yields as in step 2 and
-   write the same plot.
+   write the same plot. On macOS, if standard headers such as `algorithm` are still not found, install or update
+   the Xcode Command Line Tools: `xcode-select --install`.

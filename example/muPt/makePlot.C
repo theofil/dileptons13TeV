@@ -10,8 +10,9 @@
 // a) compile it with ACLiC use
 //      root makePlot.C++
 //
-// b) compile with g++ (the main() at the end of this file is used only then) and run it
-//      g++  makePlot.C -o makePlot.exe `root-config --glibs --cflags`
+// b) compile it as a standalone program (the main() at the end of this file is used only then), with the C++
+//    compiler ROOT was built with (root-config --cxx; g++ on Linux), and run it
+//      `root-config --cxx` makePlot.C -o makePlot.exe `root-config --glibs --cflags`
 //      ./makePlot.exe
 //
 // It needs ROOT 6 (setup: README.md).
@@ -624,7 +625,7 @@ string findInputPath(string &source)
     return "";
 }
 
-// main() is used only when compiling with g++ (root makePlot.C and root makePlot.C++ call makePlot() directly)
+// main() is used only when compiling as a standalone program (root makePlot.C and root makePlot.C++ call makePlot() directly)
 #if !defined(__CLING__) && !defined(__ACLIC__)
 int main(){makePlot(); return 0;}
 #endif
